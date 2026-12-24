@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线免费crm黑白配_轻量客户管理系统_免费云端CRM</title>
+<meta name="description" content="在线免费crm黑白配，一款轻量云端客户管理系统，支持客户档案、销售跟进、商机看板与数据报表，开箱即用，免费注册即享团队协作。">
+<meta name="keywords" content="在线免费crm黑白配,免费CRM,云端客户管理,销售跟进系统">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#141824;
+  --ink-soft:#3b4252;
+  --paper:#f4f6fb;
+  --card:#ffffff;
+  --line:#dfe4ee;
+  --accent:#2f6df6;
+  --accent-dark:#1c4fc4;
+  --mint:#12b39a;
+  --muted:#6b7385;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(20,24,36,.08);
+  --shadow-hover:0 16px 40px rgba(47,109,246,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+ul{list-style:none;padding:0;margin:0;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;}
+.skip:focus{left:1rem;top:1rem;z-index:99;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:.5px;color:var(--ink);}
+.logo span{color:var(--accent);}
+nav.main ul{display:flex;gap:1.6rem;}
+nav.main a{color:var(--ink-soft);font-weight:600;font-size:.95rem;padding:.25rem 0;border-bottom:2px solid transparent;transition:color .25s,border-color .25s;}
+nav.main a:hover,nav.main a:focus{color:var(--accent);border-color:var(--accent);text-decoration:none;outline:none;}
+.toggle{
+  display:none;background:var(--ink);color:#fff;border:0;border-radius:8px;
+  padding:.45rem .7rem;font-size:1rem;cursor:pointer;
+}
+.toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(circle at 88% 12%,rgba(47,109,246,.16),transparent 46%),
+    radial-gradient(circle at 5% 88%,rgba(18,179,154,.14),transparent 42%),
+    linear-gradient(160deg,#ffffff 0%,#eef2fb 100%);
+  border-bottom:1px solid var(--line);
+  padding:4.4rem 0 3.4rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;}
+.kicker{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;
+  color:var(--accent-dark);background:rgba(47,109,246,.1);
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+h1{font-size:clamp(1.85rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;letter-spacing:-.5px;}
+h1 em{font-style:normal;color:var(--accent);}
+.hero p.lead{font-size:1.05rem;color:var(--ink-soft);margin:0 0 1.8rem;max-width:34em;}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.6rem;}
+.btn{
+  display:inline-block;padding:.8rem 1.7rem;border-radius:10px;font-weight:700;
+  font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .25s,box-shadow .25s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px);}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px;}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(47,109,246,.28);}
+.btn-primary:hover{background:var(--accent-dark);}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+.stats{display:flex;gap:2.2rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.3rem;}
+.stats b{display:block;font-size:1.5rem;color:var(--accent-dark);line-height:1.2;}
+.stats span{font-size:.85rem;color:var(--muted);}
+.hero-visual{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+.hero-visual img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+
+/* sections */
+section{padding:3.6rem 0;}
+.sec-head{max-width:46em;margin-bottom:2.4rem;}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .7rem;}
+.sec-head p{color:var(--ink-soft);margin:0;font-size:.98rem;}
+.h2-note{font-size:.75rem;letter-spacing:2px;color:var(--mint);font-weight:700;display:block;margin-bottom:.4rem;}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem;}
+.feat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.feat:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:rgba(47,109,246,.4);}
+.feat h3{margin:.2rem 0 .5rem;font-size:1.08rem;}
+.feat p{margin:0;font-size:.93rem;color:var(--ink-soft);}
+.ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--accent),var(--mint));color:#fff;font-weight:800;font-size:1rem;
+}
+
+/* modules filter */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip:focus-visible{outline:3px solid var(--mint);outline-offset:2px;}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.3rem;}
+.mod{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.mod:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.mod img{aspect-ratio:16/10;object-fit:cover;}
+.mod-body{padding:1.1rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column;}
+.mod-body h3{font-size:1.02rem;margin:0 0 .45rem;}
+.mod-body p{margin:0 0 .9rem;font-size:.9rem;color:var(--ink-soft);flex:1;}
+.mod-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;}
+.tagline{font-size:.78rem;color:var(--muted);}
+.like{
+  border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;
+  padding:.3rem .8rem;font-size:.85rem;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .2s;
+}
+.like:hover{border-color:var(--accent);color:var(--accent);}
+.like:focus-visible{outline:3px solid var(--mint);outline-offset:2px;}
+.like.on{background:rgba(47,109,246,.1);border-color:var(--accent);color:var(--accent-dark);font-weight:700;}
+.empty{color:var(--muted);font-size:.95rem;grid-column:1/-1;padding:1.4rem;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;counter-reset:s;}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.4rem;position:relative;
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-size:1.9rem;font-weight:800;color:rgba(47,109,246,.16);line-height:1;
+  display:block;margin-bottom:.5rem;
+}
+.step h3{font-size:1.02rem;margin:0 0 .45rem;}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+/* quote / split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+.split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover;}
+.split h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .9rem;}
+.split p{color:var(--ink-soft);font-size:.97rem;margin:0 0 1rem;}
+.checklist li{padding-left:1.5rem;position:relative;margin-bottom:.55rem;font-size:.95rem;color:var(--ink-soft);}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--mint);font-weight:800;
+}
+
+/* faq */
+.faq{max-width:52em;margin:0 auto;}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.85rem;overflow:hidden;}
+.qa button{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1.05rem 1.3rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.qa button:hover{color:var(--accent);}
+.qa button:focus-visible{outline:3px solid var(--mint);outline-offset:-3px;}
+.qa button .arrow{transition:transform .3s;color:var(--accent);flex:none;}
+.qa.open button .arrow{transform:rotate(45deg);}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.qa .ans p{margin:0;padding:0 1.3rem 1.15rem;color:var(--ink-soft);font-size:.94rem;}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#141824 0%,#1f2a45 100%);
+  color:#fff;border-radius:20px;padding:3rem 2rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{font-size:clamp(1.4rem,2.8vw,2rem);margin:0 0 .8rem;color:#fff;}
+.cta p{color:#c3cbdd;max-width:38em;margin:0 auto 1.6rem;font-size:.98rem;}
+.cta .btn-primary{background:var(--mint);box-shadow:0 10px 24px rgba(18,179,154,.3);}
+.cta .btn-primary:hover{background:#0e9a84;}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);}
+.cta .btn-ghost:hover{border-color:#fff;color:#fff;}
+
+/* footer */
+footer.site{background:#10141f;color:#9aa4bd;padding:2.6rem 0 1.6rem;margin-top:3.4rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+footer.site h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;}
+footer.site li{margin-bottom:.45rem;font-size:.88rem;}
+footer.site a{color:#9aa4bd;}
+footer.site a:hover{color:#fff;}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1.1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* to top */
+#toTop{
+  position:fixed;right:1.4rem;bottom:1.6rem;width:44px;height:44px;border-radius:50%;
+  border:0;background:var(--accent);color:#fff;font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 20px rgba(47,109,246,.35);z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:2.2rem;}
+  .split{grid-template-columns:1fr;gap:1.8rem;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:720px){
+  .toggle{display:block;}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav.main.open{max-height:340px;}
+  nav.main ul{flex-direction:column;gap:0;padding:.4rem 0;}
+  nav.main li{border-top:1px solid var(--line);}
+  nav.main a{display:block;padding:.85rem 1rem;border-bottom:0;}
+  .bar{padding:.7rem 0;}
+  .hero{padding:2.6rem 0 2.4rem;}
+  .stats{gap:1.4rem;}
+  section{padding:2.6rem 0;}
+  .cta{padding:2.2rem 1.2rem;}
+  .foot-grid{grid-template-columns:1fr;gap:1.4rem;}
+  .copy{flex-direction:column;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none!important;animation:none!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="logo">在线免费crm<span>黑白配</span></div>
+    <button class="toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#modules">功能模块</a></li>
+        <li><a href="#flow">上手流程</a></li>
+        <li><a href="#scene">适用场景</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#start">免费开通</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">轻量 · 免费 · 云端直达</span>
+        <h1>在线免费crm黑白配，把散落的客户资料收进<em>一张清晰的表</em></h1>
+        <p class="lead">在线免费crm黑白配是一款面向中小团队与个人销售的轻量客户管理系统。黑白分明的界面层级，让客户档案、跟进记录、商机推进与业绩数据在一屏之内各归其位，无需安装部署，打开浏览器即可开始协作。</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#start">免费注册体验</a>
+          <a class="btn btn-ghost" href="#modules">查看功能模块</a>
+        </div>
+        <div class="stats">
+          <div><b>8大</b><span>核心业务模块</span></div>
+          <div><b>3分钟</b><span>从注册到录入首条线索</span></div>
+          <div><b>0元</b><span>基础功能长期免费</span></div>
+          <div><b>7×12</b><span>在线支持响应</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=70" alt="在线免费crm黑白配的客户数据看板界面，展示销售漏斗与跟进统计" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="h2-note">CORE CAPABILITIES</span>
+        <h2>为什么团队愿意长期用在线免费crm黑白配</h2>
+        <p>免费不等于将就。在线免费crm黑白配把销售最常用的动作压缩成几个直觉操作，同时保留可扩展的结构，让数据在客户从线索到成交的全过程里持续沉淀。</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat">
+          <div class="ico">客</div>
+          <h3>客户档案一处归档</h3>
+          <p>公司名称、联系人、来源渠道、标签与历史沟通记录集中呈现，重复客户自动提醒，避免两位销售同时跟进同一条线索。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">跟</div>
+          <h3>跟进节奏看得见</h3>
+          <p>每条记录都带时间与责任人，今日待跟进、超期未联系自动置顶，团队日报可直接由系统生成，不必再翻聊天记录回忆。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">商</div>
+          <h3>商机阶段可拖拽</h3>
+          <p>初步接触、方案沟通、报价、谈判、成交五个阶段拖拽推进，每个阶段的赢单概率与预计金额自动汇总到预测视图。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">表</div>
+          <h3>黑白分明的数据视图</h3>
+          <p>关键指标用深色强调、辅助信息用浅灰弱化，报表在手机与投影仪上都保持可读，管理层看结论，一线看动作。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">协</div>
+          <h3>团队权限精细可控</h3>
+          <p>按部门、角色、客户归属三层控制可见范围，可配置只读账号给财务复盘，也可为外部伙伴开放有限的协作入口。</p>
+        </article>
+        <article class="feat">
+          <div class="ico">移</div>
+          <h3>跨设备无缝续接</h3>
+          <p>外勤时用手机记录现场反馈，回到办公室在电脑上继续整理方案，数据实时同步，不需要导出再导入。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="h2-note">MODULES</span>
+        <h2>按业务阶段挑选模块，先跑通再扩展</h2>
+        <p>点击下方标签筛选你关心的模块，每个模块都可以在不额外付费的前提下单独开启。喜欢哪个模块，可以点一下爱心标记，方便下次回来看。</p>
+      </div>
+      <div class="filters" role="tablist" aria-label="功能模块筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部模块</button>
+        <button class="chip" data-filter="lead" role="tab" aria-selected="false">线索获取</button>
+        <button class="chip" data-filter="deal" role="tab" aria-selected="false">成交跟进</button>
+        <button class="chip" data-filter="data" role="tab" aria-selected="false">数据分析</button>
+        <button class="chip" data-filter="team" role="tab" aria-selected="false">团队协作</button>
+      </div>
+      <div class="mods" id="mods"></div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="h2-note">GET STARTED</span>
+        <h2>四步跑通在线免费crm黑白配</h2>
+        <p>不需要调整公司原有流程，先在系统里跑通一条真实业务线，再逐步把更多数据搬进来。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>注册并创建团队空间</h3>
+          <p>填写邮箱或手机号完成注册，自动生成独立空间，邀请成员时按邮箱批量导入，成员各自拥有独立账号与权限。</p>
+        </article>
+        <article class="step">
+          <h3>导入历史客户资料</h3>
+          <p>支持从表格批量导入客户与联系人字段，系统自动识别重复项并给出合并建议，导入结果分条反馈，出错的行可单独修正。</p>
+        </article>
+        <article class="step">
+          <h3>配置线索来源与阶段</h3>
+          <p>把官网表单、展会名片、老客转介绍等来源逐一登记，再按团队习惯调整商机阶段名称，整个看板随之更新。</p>
+        </article>
+        <article class="step">
+          <h3>约定跟进节奏并看数据</h3>
+          <p>为不同阶段的客户设置提醒间隔，到了设定时间自动提醒责任人。两周后回看报表，就能判断哪条渠道真正带来成交。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scene">
+    <div class="wrap split">
+      <div>
+        <span class="h2-note">SCENARIOS</span>
+        <h2>谁在用在线免费crm黑白配</h2>
+        <p>从三五个人的销售小组，到需要流程沉淀的成长型公司，在线免费crm黑白配都保持同样的使用逻辑：界面简洁，字段可调，数据留得住。</p>
+        <ul class="checklist">
+          <li>中小型贸易与外贸团队：管理询盘、样品、报价与出货节点，避免客户跟进断档。</li>
+          <li>本地服务与门店销售：把到店咨询、回访记录、复购提醒串成完整链条。</li>
+          <li>软件与咨询类项目型销售：围绕决策链整理联系人，记录每次沟通的推进结论。</li>
+          <li>个人自由职业者：用最轻的方式管理自己的客户池与回款进度。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="销售团队围坐讨论客户跟进计划，使用在线免费crm黑白配协同查看商机进度" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+        <span class="h2-note">FAQ</span>
+        <h2>关于在线免费crm黑白配的常见问题</h2>
+        <p>点击问题展开详细说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button type="button" aria-expanded="false">在线免费crm黑白配真的完全免费吗？<span class="arrow">＋</span></button>
+          <div class="ans"><p>基础版本长期免费，包含客户档案、跟进记录、商机看板、基础报表与团队协作等核心功能，注册即可使用，不限制模块数量。仅当团队需要更长的数据留存周期、更细的权限划分或更高的存储空间时，才需要考虑升级方案。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">数据存放在云端安全吗？<span class="arrow">＋</span></button>
+          <div class="ans"><p>所有业务数据在传输过程使用加密通道，存储层面做多副本备份，并支持按成员角色设置可见范围。团队管理员可以随时导出完整数据，也可以在离开时申请彻底删除，不设数据锁定。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">能迁移现有的 Excel 客户表吗？<span class="arrow">＋</span></button>
+          <div class="ans"><p>可以。上传表格后系统会提供字段映射界面，把表格列对应到系统字段，预览无误后提交即可完成导入。对于重复的客户名称或联系方式，系统会列出候选记录供人工确认。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">黑白配的界面风格可以调整吗？<span class="arrow">＋</span></button>
+          <div class="ans"><p>黑白配指的是信息层级的处理方式：核心数据用深色强调，辅助说明用浅灰弱化，同时提供深色与浅色两套显示模式供切换。字段顺序、看板列、列表列均可在设置中自行调整。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">手机端能用吗？<span class="arrow">＋</span></button>
+          <div class="ans"><p>支持。页面按屏幕宽度自适应排布，手机上可以完成客户查询、跟进记录、拍照上传名片等操作，与电脑端数据实时同步，适合外勤场景随手记录。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="cta">
+        <h2>今天就开通你的在线免费crm黑白配空间</h2>
+        <p>三步注册，邀请同事，导入第一份客户表格。不需要技术对接，不需要采购流程，先用起来，再决定要不要扩展。</p>
+        <div class="btns" style="justify-content:center;margin-bottom:0;">
+          <a class="btn btn-primary" href="#main">立即免费开通</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>在线免费crm黑白配</h4>
+        <p style="font-size:.88rem;margin:0;">一款专注客户管理的轻量云端工具，让每一份客户资料都被妥善记录，每一次跟进都有迹可循。</p>
+      </div>
+      <div>
+        <h4>产品能力</h4>
+        <ul>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#modules">功能模块</a></li>
+          <li><a href="#flow">上手流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>应用场景</h4>
+        <ul>
+          <li><a href="#scene">销售团队</a></li>
+          <li><a href="#scene">外贸询盘</a></li>
+          <li><a href="#scene">门店回访</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#start">免费开通</a></li>
+          <li><a href="#main">使用指引</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 在线免费crm黑白配 · 轻量客户管理系统</span>
+      <span>专注客户档案、销售跟进与商机管理</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"在线免费crm黑白配",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Web",
+  "description":"在线免费crm黑白配是一款轻量云端客户管理系统，支持客户档案、销售跟进、商机看板与数据报表，免费注册即可使用。",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+  "url":"https://example.com/crm-black-white",
+  "datePublished":"2026-12-24"
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 模块数据与渲染 */
+  var modules=[
+    {t:'lead',n:'线索池管理',d:'汇集官网表单、展会名录与转介绍线索，按来源与热度分层，未及时响应的线索自动标红提醒。',img:'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=700&q=70',alt:'在线免费crm黑白配的线索池页面，按来源分类展示新增客户线索',g:'线索获取',like:128},
+    {t:'lead',n:'客户档案卡',d:'一页呈现公司背景、联系人、沟通历史与当前阶段，字段可按行业自由增删，备注支持图片与附件。',img:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70',alt:'客户档案卡界面展示联系人信息与历史沟通记录',g:'线索获取',like:96},
+    {t:'deal',n:'商机看板',d:'拖拽即可推进阶段，阶段权重触发预测金额变化，长时间停滞的商机会自动浮现待办清单。',img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=70',alt:'销售商机看板，按洽谈阶段分列展示各条商机的预计成交金额',g:'成交跟进',like:154},
+    {t:'deal',n:'跟进提醒',d:'为不同阶段设定联系间隔，到期自动推送待办，销售不必再靠个人备忘录安排回访节奏。',img:'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=70',alt:'日程提醒列表，标注今日待跟进客户与超期未联系线索',g:'成交跟进',like:87},
+    {t:'data',n:'销售报表',d:'按成员、渠道、时间段三个维度统计线索转化与成单金额，支持一键导出，直接用于周会复盘。',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70',alt:'销售数据报表，包含线索转化率与成单金额的柱状图',g:'数据分析',like:112},
+    {t:'data',n:'渠道归因',d:'对比不同来源的质量与转化周期，找出投入产出比更高的获客方式，减少无效推广支出。',img:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=70',alt:'渠道归因分析图中对比各线索来源的转化表现',g:'数据分析',like:74},
+    {t:'team',n:'团队权限',d:'按部门与角色分配数据范围，主管可看全组、销售仅见本人，跨团队协作通过共享记录完成。',img:'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=70',alt:'团队权限设置页面，展示成员角色与可见数据范围',g:'团队协作',like:101},
+    {t:'team',n:'协同笔记',d:'在客户档案下艾特同事补充意见，形成可追溯的讨论记录，避免关键结论散落在私人聊天中。',img:'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70',alt:'同事在客户记录下协同留言并艾特相关同事补充方案',g:'团队协作',like:93}
+  ];
+  var modsEl=document.getElementById('mods');
+  function render(filter){
+    var list=filter==='all'?modules:modules.filter(function(m){return m.t===filter;});
+    if(!list.length){
+      modsEl.innerHTML='<div class="empty">该分类下暂无模块，试试切换到其他标签。</div>';
+      return;
+    }
+    modsEl.innerHTML=list.map(function(m,i){
+      return '<article class="mod" data-cat="'+m.t+'">'+
+        '<img src="'+m.img+'" alt="'+m.alt+'" loading="lazy">'+
+        '<div class="mod-body"><h3>'+m.n+'</h3><p>'+m.d+'</p>'+
+        '<div class="mod-foot"><span class="tagline">'+m.g+'</span>'+
+        '<button class="like" type="button" data-like="'+m.n+'" data-base="'+m.like+'" aria-pressed="false">♡ <span>'+m.like+'</span></button>'+
+        '</div></div></article>';
+    }).join('');
+  }
+  render('all');
+
+  /* 标签筛选 */
+  var chips=document.querySelectorAll('.chip');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');});
+      c.classList.add('active');
+      c.setAttribute('aria-selected','true');
+      render(c.dataset.filter);
+    });
+  });
+
+  /* 点赞状态切换 */
+  var liked={};
+  modsEl.addEventListener('click',function(e){
+    var btn=e.target.closest('.like');
+    if(!btn) return;
+    var key=btn.dataset.like, base=parseInt(btn.dataset.base,10);
+    var on=!liked[key];
+    liked[key]=on;
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    var span=btn.querySelector('span');
+    span.textContent=on?base+1:base;
+    btn.innerHTML=(on?'♥':'♡')+' <span>'+(on?base+1:base)+'</span>';
+    showToast(on?'已收藏「'+key+'」模块':'已取消收藏');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .qa').forEach(function(qa){
+    var btn=qa.querySelector('button');
+    var ans=qa.querySelector('.ans');
+    btn.addEventListener('click',function(){
+      var open=qa.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      ans.style.maxHeight=open?ans.scrollHeight+'px':'0px';
+    });
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast'), toastTimer=null;
+  function showToast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2000);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('本页链接已复制到剪贴板');},function(){fallbackCopy(url);});
+    }else{fallbackCopy(url);}
+  });
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');showToast('本页链接已复制到剪贴板');}
+    catch(err){showToast('复制失败，请手动复制地址栏链接');}
+    document.body.removeChild(ta);
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
